@@ -14,10 +14,10 @@ The figures were generated with Python 3.11.5, NumPy 2.4.6, SciPy 1.17.1, and Ma
 
 | Paper example | Command | Figure | Numerical results |
 | --- | --- | --- | --- |
-| Section 6.1, single-asset liquidation with price impact | `python3 exp2/run.py` | `exp2/figures/sec5_exp2.pdf` (Figure 1) | `exp2/results.json` |
-| Section 6.2, two-asset liquidation with uncertain execution | `python3 portfolio/run.py` | `portfolio/figures/portfolio_hedge.pdf` (Figure 2) | `portfolio/results.json` |
+| Section 6.1, single-asset liquidation with price impact | `python3 exp1/run.py` | `exp1/figures/figure1.pdf` (Figure 1) | `exp1/results.json` |
+| Section 6.2, two-asset liquidation with uncertain execution | `python3 exp2/run.py` | `exp2/figures/figure2.pdf` (Figure 2) | `exp2/results.json` |
 
-Each example defines its model and baseline parameters in `model.py` and its numerical comparisons in `run.py`. To preview the single-asset example on a coarser grid and skip the Monte Carlo check, run `python3 exp2/run.py --quick`. This writes to the same output paths. Use the default command to reproduce Figure 1.
+Each example defines its model and baseline parameters in `model.py` and its numerical comparisons in `run.py`. To preview the single-asset example on a coarser grid and skip the Monte Carlo check, run `python3 exp1/run.py --quick`. This writes to the same output paths. Use the default command to reproduce Figure 1.
 
 ## What the code computes
 

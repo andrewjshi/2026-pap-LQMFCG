@@ -40,12 +40,13 @@ Both examples use `lqmfcg.py` to solve the backward Riccati and affine equations
 6. the equilibrium property: one group's cost has zero directional derivative at the equilibrium strategy and increases under perturbations of its feedback;
 7. a model with time-dependent coefficients, the discounted production model of Graber (2016, Section 4).
 
-Checks 4 to 6 use only the primitive dynamics and cost of Section 2, so they do not depend on the derivation in Section 4. See `tests/README.md` for tolerances.
+Checks 4 to 6 use only the primitive dynamics and cost of Section 2, so they do not depend on the derivation in Section 4. For tolerances and the conditioning and time-refinement checks for the two-asset example, see the [validation README](tests/README.md#figure-2-under-time-refinement).
 
 ```sh
 python3 run_all.py            # validation and both examples, a few minutes
 python3 run_all.py --quick    # coarse grids, no Monte Carlo
 python3 tests/run_checks.py   # validation only
+python3 tests/check_figure2.py # Figure 2 conditioning, residuals and refinement
 ```
 
 `summarize.py` prints the main numbers of both examples from their `results.json` files, and `tex_tables.py` writes LaTeX cost rows for the single-asset example.

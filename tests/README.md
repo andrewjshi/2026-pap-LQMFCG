@@ -21,3 +21,25 @@ The first check is skipped if the audit file is not present.
 
 The Monte Carlo check uses a random two-dimensional model with every coefficient active
 (4000 common-noise paths, 100 agents, 200 Euler steps).
+
+## Figure 2 under time refinement
+
+From the directory containing `exp2/`, run
+
+```sh
+python3 tests/check_figure2.py
+```
+
+The check covers the 21 equal cooperation weights in panel (b), the two additional
+corner regimes in panel (c), and the fixed-volatility comparison in Section 6.2.
+It repeats the calculation with 401 equally spaced output times instead of 201,
+tightening the relative and absolute solver tolerances from `1e-10` and `1e-12`
+to `1e-12` and `1e-14`.
+
+Across both grids, the smallest sampled singular value of `Sigma_1` was 0.10
+and its largest sampled condition number was 21.1. The maximum absolute
+residual in (4.9), computed with five-point finite differences for `P`, `Pi`
+and `phi` at all output times, fell from 0.00735 to 0.000629. At the
+0.12-unit stock shortfall, the midpoint hedge rates changed by less than
+`8e-11`. Both cooperation weights at which the hedge trade changes direction
+shifted by less than `5e-10`.

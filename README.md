@@ -12,6 +12,8 @@ python3 -m pip install -r requirements.txt
 
 The figures were generated with Python 3.11.5, NumPy 2.4.6, SciPy 1.17.1, and Matplotlib 3.10.9.
 
+Both examples use SciPy’s DOP853 solver for the baseline calculations, with relative tolerance `1e-10`, absolute tolerance `1e-12`, and 201 equally spaced output times. In `exp1`, the auxiliary sweep over the two cooperation weights uses relative tolerance `1e-8`, absolute tolerance `1e-10`, and 41 equally spaced output times for each weight pair.
+
 | Paper example | Command | Figure | Numerical results |
 | --- | --- | --- | --- |
 | Section 6.1, single-asset liquidation with price impact | `python3 exp1/run.py` | `exp1/figures/figure1.pdf` (Figure 1) | `exp1/results.json` |

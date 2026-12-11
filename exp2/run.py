@@ -108,7 +108,7 @@ def figure(report, base):
     roots = interior["zero_rate_shortfalls"]
     shortfall.axvspan(100 * roots["common"], 100 * roots["private"], color=ps.NEUTRAL, alpha=.18, lw=0)
     shortfall.axvline(100 * MIDPOINT_SHORTFALL, color=ps.MUTED, ls=":", lw=.9)
-    shortfall.set(xlabel="stock shortfall (% of initial position)", ylabel=r"hedge trading rate at $t=0.5$",
+    shortfall.set(xlabel="stock shortfall (% of initial position)", ylabel=r"hedge trading rate $v^2_{0.5}$",
                   xlim=(10, 14))
     for shock, label, color, dash, offset in zip(("private", "common"), ("trader alone", "market-wide"),
                                                   ps.CATEGORICAL, ps.DASHES, ((11, 12), (-10, -15))):
@@ -130,7 +130,7 @@ def figure(report, base):
                                          ps.CATEGORICAL, ps.DASHES):
         weights.plot([row["weight"] for row in samples], [row[shock] for row in samples],
                      label=label, color=color, ls=dash)
-    weights.set(xlabel=r"cooperation weight $\theta_1=\theta_2$", ylabel=r"hedge trading rate at $t=0.5$",
+    weights.set(xlabel=r"cooperation weight $\theta_1=\theta_2$", ylabel=r"hedge trading rate $v^2_{0.5}$",
                 xlim=(0, 1), xticks=np.linspace(0, 1, 6))
 
     # (c) expected hedge holdings over time in the four corner regimes
@@ -138,7 +138,7 @@ def figure(report, base):
         result = base[name]
         holdings.plot(result["t"], result["m"][:, 1], color=color, ls=dash,
                       label=rf"$({w1:g},{w2:g})$")
-    holdings.set(xlabel="time $t$", ylabel="expected hedge holdings", xlim=(0, T))
+    holdings.set(xlabel="time $t$", ylabel=r"expected hedge holdings $m^2_t=\mathbb{E}[X^2_t]$", xlim=(0, T))
 
     for ax, tag in zip((shortfall, weights, holdings), "abc"):
         ax.axhline(0, color=ps.MUTED, lw=.7)

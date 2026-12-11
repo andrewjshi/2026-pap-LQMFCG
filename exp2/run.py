@@ -100,9 +100,9 @@ def literature_benchmark(model, result):
     return error
 
 
-def figure(report, base):
+def figure(report, base, interior_equilibrium):
     ps.apply()
-    fig, (shortfall, weights, holdings) = ps.plt.subplots(1, 3, figsize=(ps.TEXT_WIDTH_IN, 2.9))
+    fig, (holdings, shortfall, weights) = ps.plt.subplots(1, 3, figsize=(ps.TEXT_WIDTH_IN, 2.9))
     interior = report["interior_midpoint"]
     shortfalls = np.array([.10, .14])
     roots = interior["zero_rate_shortfalls"]
@@ -133,18 +133,21 @@ def figure(report, base):
     weights.set(xlabel=r"cooperation weight $\theta_1=\theta_2$", ylabel=r"hedge trading rate $v^2_{0.5}$",
                 xlim=(0, 1), xticks=np.linspace(0, 1, 6))
 
-    # (c) expected hedge holdings over time in the four corner regimes
+    # (a) expected hedge holdings over time in the four corner regimes and at (0.4, 0.4)
     for (name, (w1, w2)), color, dash in zip(REGIMES.items(), ps.CATEGORICAL, ps.DASHES):
         result = base[name]
         holdings.plot(result["t"], result["m"][:, 1], color=color, ls=dash,
                       label=rf"$({w1:g},{w2:g})$")
+    holdings.plot(interior_equilibrium["t"], interior_equilibrium["m"][:, 1], color="black", lw=2.2,
+                  label=r"$(0.4,0.4)$")
+    holdings.axvline(T / 2, color=ps.MUTED, ls=":", lw=.9)
     holdings.set(xlabel="time $t$", ylabel=r"expected hedge holdings $m^2_t=\mathbb{E}[X^2_t]$", xlim=(0, T))
 
-    for ax, tag in zip((shortfall, weights, holdings), "abc"):
+    for ax, tag in zip((holdings, shortfall, weights), "abc"):
         ax.axhline(0, color=ps.MUTED, lw=.7)
         ps.panel_label(ax, f"({tag})", offset=30)
-    fig.subplots_adjust(left=.08, right=.99, bottom=.25, top=.84, wspace=.48)
-    # (a) and (b) share one legend, centred above the pair
+    fig.subplots_adjust(left=.08, right=.97, bottom=.25, top=.84, wspace=.6)
+    # (b) and (c) share one legend, centred above the pair
     left, right = shortfall.get_position().x0, weights.get_position().x1
     handles, labels = shortfall.get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=((left + right) / 2, .855),
@@ -221,7 +224,7 @@ def main():
         sensitivity=sensitivity, fixed_flow_deviations=dict(seed=29, directions=3, **dev),
     )
     (HERE / "results.json").write_text(json.dumps(report, indent=2) + "\n")
-    figure(report, base)
+    figure(report, base, interior_equilibrium)
     print(f"Portfolio benchmark max error {reference_error:.2e}; results saved to {HERE}")
 
 

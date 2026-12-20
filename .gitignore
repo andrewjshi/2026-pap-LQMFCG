@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.log
+
+# Local environments and generated results
+.venv/
+.DS_Store
+/exp1/figures/
+/exp2/figures/
+/exp1/results.json
+/exp2/results.json
+/tests/validation.json
